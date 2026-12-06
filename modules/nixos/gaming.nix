@@ -47,7 +47,7 @@ in
     systemd.tmpfiles.rules = [
       "L+ /usr/bin/umu-run - - - - ${pkgs.umu-launcher}/bin/umu-run"
       "d /usr/lib/systemd 0755 root root -"
-      "L+ /usr/lib/systemd/system - - - - /etc/systemd/system"
+      "L+ /usr/lib/systemd/system - - - - /run/systemd/system"
       "d /usr/local/bin 0755 root root -"
     ];
 
