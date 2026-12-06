@@ -55,6 +55,29 @@
         "type": "github"
       }
     },
+    "eacnix": {
+      "inputs": {
+        "lanzaboote": [
+          "lanzaboote"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795112413,
+        "narHash": "sha256-Iad9thJ9RM9z6KajIDRjHrHd0lEMm4GWqPjDS2oTL5U=",
+        "owner": "samos667",
+        "repo": "eacnix",
+        "rev": "f9b97b448fa2e8cb806f3ba542bdb75addc94dcb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "samos667",
+        "repo": "eacnix",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -192,11 +215,13 @@
       "inputs": {
         "agenix": "agenix",
         "disko": "disko",
+        "eacnix": "eacnix",
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixpkgs": "nixpkgs",
         "nixpkgs-zen": "nixpkgs-zen",
+        "se-wine-fixes": "se-wine-fixes",
         "sops-nix": "sops-nix"
       }
     },
@@ -218,6 +243,22 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "se-wine-fixes": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793560684,
+        "narHash": "sha256-57mrzmVHaNju7tCEiFy/3np/c/gmEIEgTj+944HNvBA=",
+        "owner": "JustNotesa",
+        "repo": "solid-edge-wine-fixes",
+        "rev": "d3fd3268536ed43c7e5c616bc1c98eec07a9d154",
+        "type": "github"
+      },
+      "original": {
+        "owner": "JustNotesa",
+        "repo": "solid-edge-wine-fixes",
         "type": "github"
       }
     },
