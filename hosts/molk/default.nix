@@ -33,6 +33,7 @@
     "loglevel=3"
     "nvme_core.default_ps_max_latency_us=0" # disable APST: stops drive from sleeping into I/O errors
     "nvme_core.io_timeout=255" # tolerate slow wakes instead of failing the I/O )(if previous line is ineffective)
+    "sysctl.kernel.kexec_load_disabled=1"
   ];
 
   hardware.cpu.amd.updateMicrocode = true;
