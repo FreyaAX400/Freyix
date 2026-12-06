@@ -44,7 +44,12 @@ in
       ];
     };
 
+    systemd.tmpfiles.rules = [
+      "L+ /usr/bin/umu-run - - - - ${pkgs.umu-launcher}/bin/umu-run"
+    ];
+
     environment.systemPackages = with pkgs; [
+      umu-launcher
       (heroic.override {
         extraPkgs =
           p: with p; [
