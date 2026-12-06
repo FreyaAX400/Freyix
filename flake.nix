@@ -87,10 +87,13 @@
       target = mkHost {
         name = "molk";
         specialArgs.zenKernel = zenPkgs.linux_zen;
-        modules = [ disko.nixosModules.disko ];
+        modules = [
+          disko.nixosModules.disko
+          lanzaboote.nixosModules.lanzaboote
+          eacnix.nixosModules.default
+        ];
       };
 
-      # MoLK's disk layout with the two NVMe drives swapped, for the installer ISO.
       swapped = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
@@ -99,8 +102,6 @@
             big = "/dev/nvme1n1";
             small = "/dev/nvme0n1";
           })
-          lanzaboote.nixosModules.lanzaboote
-          eacnix.nixosModules.default
         ];
       };
     in
