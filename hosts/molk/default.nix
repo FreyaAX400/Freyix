@@ -40,6 +40,7 @@
 
   # --- EAC extras ---
   environment.systemPackages = [ pkgs.sbctl ];
+  nixpkgs.config.nvidia.acceptLicense = true;
 
   eacnix = {
     enable = true;
