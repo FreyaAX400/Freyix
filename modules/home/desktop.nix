@@ -35,6 +35,8 @@ in
       };
     };
 
+    services.hyprpolkitagent.enable = true;
+
     programs.noctalia = {
       enable = true;
       systemd.enable = true;
