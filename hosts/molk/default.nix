@@ -3,6 +3,7 @@
   pkgs,
   zenKernel,
   lib,
+
   ...
 }:
 {
@@ -48,4 +49,18 @@
     nvidia.enable = true; # needs freyix.nvidia (already on)
     boot.addToBootOrder = true;
   };
+
+  systemd.services.easyanticheat = {
+    description = "Easy Anti-Cheat Linux v2 Service";
+    after = [ "network.target" ];
+    unitConfig = {
+      ConditionPathExists = "/var/lib/easyanticheat/easyanticheat_service";
+    };
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "${pkgs.steam-run}/bin/steam-run /var/lib/easyanticheat/easyanticheat_service";
+      Restart = "on-failure";
+    };
+  };
+
 }

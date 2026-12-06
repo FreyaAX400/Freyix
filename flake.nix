@@ -4,6 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-zen.url = "github:NixOS/nixpkgs/7929f16806e06c78a81d297e04cc8d03551f59fc";
+    inputs.chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     se-wine-fixes = {
       url = "github:JustNotesa/solid-edge-wine-fixes";
       flake = false;
