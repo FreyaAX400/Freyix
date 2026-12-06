@@ -4,6 +4,10 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-zen.url = "github:NixOS/nixpkgs/7929f16806e06c78a81d297e04cc8d03551f59fc";
+    se-wine-fixes = {
+      url = "github:JustNotesa/solid-edge-wine-fixes";
+      flake = false;
+    };
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -28,6 +32,12 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    eacnix = {
+      url = "github:samos667/eacnix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.lanzaboote.follows = "lanzaboote";
+    };
+
   };
 
   outputs =
@@ -39,6 +49,7 @@
       lanzaboote,
       sops-nix,
       nix-vscode-extensions,
+      eacnix,
       ...
     }:
     let
@@ -88,6 +99,8 @@
             big = "/dev/nvme1n1";
             small = "/dev/nvme0n1";
           })
+          lanzaboote.nixosModules.lanzaboote
+          eacnix.nixosModules.default
         ];
       };
     in
@@ -96,13 +109,6 @@
         MoLK = target;
         BladeRunner = mkHost {
           name = "bladerunner";
-          modules = [
-            sops-nix.nixosModules.sops
-            lanzaboote.nixosModules.lanzaboote
-          ];
-        };
-        gBladeRunner = mkHost {
-          name = "gbladerunner";
           modules = [
             sops-nix.nixosModules.sops
             lanzaboote.nixosModules.lanzaboote

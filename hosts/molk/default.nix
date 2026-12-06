@@ -2,6 +2,7 @@
 {
   pkgs,
   zenKernel,
+  lib,
   ...
 }:
 {
@@ -19,11 +20,13 @@
   time.timeZone = "America/Los_Angeles";
 
   # --- boot / kernel ---
-  boot.loader.systemd-boot = {
+  boot.loader.systemd-boot.enable = lib.mkForce false;
+  boot.loader.efi.canTouchEfiVariables = true;
+  boot.lanzaboote = {
     enable = true;
+    pkiBundle = "/var/lib/sbctl";
     configurationLimit = 20;
   };
-  boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackagesFor zenKernel;
   boot.kernelParams = [
     "loglevel=3"
@@ -34,4 +37,14 @@
   hardware.cpu.amd.updateMicrocode = true;
   services.flatpak.enable = true;
   services.openssh.enable = true;
+
+  # --- EAC extras ---
+  environment.systemPackages = [ pkgs.sbctl ];
+
+  eacnix = {
+    enable = true;
+    vendor = "bazzite";
+    nvidia.enable = true; # needs freyix.nvidia (already on)
+    boot.addToBootOrder = true;
+  };
 }

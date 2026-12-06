@@ -1,5 +1,4 @@
-# Baseline every Freyix NixOS host gets. Always on (no option): if a machine
-# shouldn't have this, it shouldn't import ./default.nix.
+# Baseline every Freyix NixOS host get
 # Per-host things (hostName, timeZone, bootloader, hardware) live in hosts/<name>/.
 { pkgs, ... }:
 {
