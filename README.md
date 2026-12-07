@@ -49,4 +49,4 @@ Freyix is my repo for all my random nix configs and stuff the name is a combinat
 
 
 
-that's it I guess I really don't have much to add this README will be updated as the repo changes btw why are you down here?
+that's it I guess I really don't have much to add this README will be updated as the repo changes. btw why are you down here?

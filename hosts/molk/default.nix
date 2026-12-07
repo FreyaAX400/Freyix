@@ -16,6 +16,7 @@
   freyix.desktop.enable = true;
   freyix.gaming.enable = true;
   freyix.nvidia.enable = true;
+  freyix.eac.enable = true;
 
   networking.hostName = "MoLK";
   time.timeZone = "America/Los_Angeles";
