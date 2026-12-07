@@ -10,7 +10,7 @@ let
 in
 {
   options.freyix.eac.enable = lib.mkEnableOption "EACv2 support";
-  config = lib.mklf cfg.enable {
+  config = lib.mkIf cfg.enable {
     # --- EACv2 rules and nix ld required for EACv2 games to run ---
     # NOTE only game tested and verified functional is fortnite as of 2026-12-06 FUNCTIONALITY IS NOT GAURANTEED GAME UPDATES MAY OCCUR THAT BREAK COMPAT I CANNOT FIX THESE PROBLEMS!!!
 
