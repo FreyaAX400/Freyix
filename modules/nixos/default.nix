@@ -12,5 +12,6 @@
     ./hardening.nix
     ./nh.nix
     ./nvidia.nix
+    ./eac.nix
   ];
 }
