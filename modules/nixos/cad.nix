@@ -8,25 +8,14 @@
 let
   cfg = config.freyix.cad;
 
-  plasticityUnpatched = pkgs.stdenv.mkDerivation {
-    pname = "plasticity-unpatched";
-    version = "26.2.4";
-    src = pkgs.fetchurl {
-      url = "https://github.com";
-      hash = "sha256-ZINKbHWts7/ArmMqkFSPpAbZa8s9Q9+k4ib0crSlHlY="; # Replace with the real hash on first build
-    };
-
-    dontUnpack = true;
+  plasticityUnpatched = pkgs.plasticity.overrideAttrs (old: {
     dontPatchELF = true;
     dontStrip = true;
-
-    nativeBuildInputs = [ pkgs.dpkg ];
-
-    installPhase = ''
-      mkdir -p $out
-      dpkg-deb -x $src $out
-    '';
-  };
+    # Strip autoPatchelfHook so patchelf 0.19.2 never corrupts the Electron ELF binary
+    nativeBuildInputs = lib.filter (p: (p.name or "") != "auto-patchelf-hook") (
+      old.nativeBuildInputs or [ ]
+    );
+  });
 
   plasticityFHS = pkgs.buildFHSEnv {
     name = "Plasticity";
@@ -74,13 +63,13 @@ let
         wayland
         zlib
       ];
-    runScript = "${plasticityUnpatched}/usr/lib/Plasticity/Plasticity --no-sandbox --ozone-platform=wayland";
+    runScript = "${plasticityUnpatched}/lib/Plasticity/Plasticity --no-sandbox --ozone-platform=wayland";
     extraInstallCommands = ''
       mkdir -p $out/share
-      cp -r ${plasticityUnpatched}/usr/share/* $out/share/ || true
+      cp -r ${plasticityUnpatched}/share/* $out/share/ || true
       if [ -f $out/share/applications/plasticity.desktop ]; then
         substituteInPlace $out/share/applications/plasticity.desktop \
-          --replace-fail "/usr/lib/Plasticity/Plasticity" "$out/bin/Plasticity"
+          --replace-fail "${plasticityUnpatched}/bin/Plasticity" "$out/bin/Plasticity"
       fi
     '';
   };
