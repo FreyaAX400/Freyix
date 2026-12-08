@@ -15,7 +15,7 @@
   freyix.hardening.enable = true;
   freyix.gaming.enable = true;
   freyix.cad.enable = true;
-  freyix.cooms.enable = true;
+  freyix.comms.enable = true;
   freyix.appimage.enable = true;
 
   networking.hostName = "BladeRunner";
