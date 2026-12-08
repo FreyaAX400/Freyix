@@ -14,6 +14,9 @@
   freyix.desktop.enable = true;
   freyix.hardening.enable = true;
   freyix.gaming.enable = true;
+  freyix.cad.enable = true;
+  freyix.cooms.enable = true;
+  freyix.appimage.enable = true;
 
   networking.hostName = "BladeRunner";
   time.timeZone = "America/Los_Angeles";

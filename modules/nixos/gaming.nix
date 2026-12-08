@@ -35,6 +35,7 @@ in
             gamemode
             mangohud
             umu-launcher
+            mindustry-wayland
           ];
       })
     ];
