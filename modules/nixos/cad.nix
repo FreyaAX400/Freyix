@@ -13,7 +13,7 @@ let
     version = "26.2.4";
     src = pkgs.fetchurl {
       url = "https://github.com";
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="; # Replace with the real hash on first build
+      hash = "sha256-ZINKbHWts7/ArmMqkFSPpAbZa8s9Q9+k4ib0crSlHlY="; # Replace with the real hash on first build
     };
 
     dontUnpack = true;
