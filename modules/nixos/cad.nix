@@ -11,7 +11,6 @@ let
   plasticityUnpatched = pkgs.plasticity.overrideAttrs (old: {
     dontPatchELF = true;
     dontStrip = true;
-    # Strip autoPatchelfHook so patchelf 0.19.2 never corrupts the Electron ELF binary
     nativeBuildInputs = lib.filter (p: (p.name or "") != "auto-patchelf-hook") (
       old.nativeBuildInputs or [ ]
     );
@@ -62,9 +61,11 @@ let
         vulkan-loader
         wayland
         zlib
-        ffmpeg
       ];
-    runScript = "${plasticityUnpatched}/lib/Plasticity/Plasticity --no-sandbox --ozone-platform=wayland";
+    runScript = pkgs.writeShellScript "plasticity-run" ''
+      export LD_LIBRARY_PATH="${plasticityUnpatched}/lib/Plasticity:${plasticityUnpatched}/lib/Plasticity/resources/app.asar.unpacked/.webpack/renderer''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+      exec "${plasticityUnpatched}/lib/Plasticity/Plasticity" --no-sandbox --ozone-platform=wayland "$@"
+    '';
     extraInstallCommands = ''
       mkdir -p $out/share
       cp -r ${plasticityUnpatched}/share/* $out/share/ || true
