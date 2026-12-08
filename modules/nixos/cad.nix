@@ -51,8 +51,20 @@ let
         libnotify
         libpulseaudio
         libuuid
+        libx11
         libxcb
+        libxcomposite
+        libxcursor
+        libxdamage
+        libxext
+        libxfixes
+        libxi
         libxkbcommon
+        libxrandr
+        libxrender
+        libxscrnsaver
+        libxshmfence
+        libxtst
         mesa
         nspr
         nss
@@ -60,18 +72,6 @@ let
         systemd
         vulkan-loader
         wayland
-        xorg.libX11
-        xorg.libXcomposite
-        xorg.libXcursor
-        xorg.libXdamage
-        xorg.libXext
-        xorg.libXfixes
-        xorg.libXi
-        xorg.libXrandr
-        xorg.libXrender
-        xorg.libXscrnsaver
-        xorg.libXtst
-        xorg.libxshmfence
         zlib
       ];
     runScript = "${plasticityUnpatched}/usr/lib/Plasticity/Plasticity --no-sandbox --ozone-platform=wayland";
