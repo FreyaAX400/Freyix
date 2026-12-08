@@ -62,6 +62,7 @@ let
         vulkan-loader
         wayland
         zlib
+        ffmpeg
       ];
     runScript = "${plasticityUnpatched}/lib/Plasticity/Plasticity --no-sandbox --ozone-platform=wayland";
     extraInstallCommands = ''
