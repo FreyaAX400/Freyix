@@ -49,6 +49,10 @@
     extraUpFlags = [ "--ssh" ];
   };
 
+  programs.zoxide.enable = true;
+  programs.fzf.fuzzyCompletion = true;
+  programs.fzf.keybindings = true;
+
   environment.systemPackages = with pkgs; [
     git
     neovim
