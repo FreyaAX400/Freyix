@@ -59,7 +59,6 @@
       ...
     }:
     let
-      # One NixOS host: hosts/<name>/default.nix + hosts/<name>/home.nix (home-manager).
       mkHost =
         {
           name,
@@ -71,6 +70,7 @@
           inherit specialArgs;
           modules = [
             ./hosts/${name}
+            nix-index-database.nixosModules.nix-index # <-- enabled for all hosts
             home-manager.nixosModules.home-manager
             {
               home-manager = {
