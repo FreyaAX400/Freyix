@@ -38,6 +38,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.lanzaboote.follows = "lanzaboote";
     };
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
   };
 
@@ -51,6 +55,7 @@
       sops-nix,
       nix-vscode-extensions,
       eacnix,
+      nix-index-database,
       ...
     }:
     let
