@@ -72,5 +72,17 @@
     ethtool
     inetutils
     nix-tree
+    nix-output-monitor
+    nvd
+    nix-index
+    eza
+    bat
+    zoxide
+    fzf
+    dust
+    dnsutils
+    mtr
+    sops
+    rsync
   ];
 }
