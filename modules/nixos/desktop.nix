@@ -34,10 +34,7 @@ in
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
     fonts.packages = with pkgs; [
-      nerd-fonts.jetbrains-mono
-      nerd-fonts.fira-code
-      nerd-fonts.meslo-lg
-      nerd-fonts.symbols-only # Fallback font that supplies icons for any non-patched font
+      nerd-fonts.symbols-only
     ];
 
     services.upower.enable = true;
