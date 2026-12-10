@@ -89,8 +89,9 @@ hl.config({
         border_size = 3,
         col = {
             active_border = { colors = { cyan_glow, warm_amber }, angle = 45 },
-            inactive_border = gray_muted,
+            inactive_border = { colors = { gray_muted, gray_muted }, angle = 45 },
         },
+
     },
 
     decoration = {
