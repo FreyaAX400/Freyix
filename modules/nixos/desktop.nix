@@ -53,6 +53,7 @@ in
       tesseract
       musikcube
       cava
+      hyprpicker
     ];
   };
 }
