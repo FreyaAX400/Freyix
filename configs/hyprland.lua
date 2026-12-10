@@ -78,12 +78,19 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 local bg_dark     = "0xff0f1419"
 local accent_gold = "0xffffb454"
 local gray_muted  = "0xff5c6773"
+local cyan_glow   = "0xff82f8fc"
+local warm_amber  = "0xffe2af7e"
 
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
     general = {
         gaps_in = 5,
         gaps_out = 10,
+        border_size = 2, -- Adjust thickness as needed (default is 1)
+        col = {
+            active_border = cyan_glow .. " " .. warm_amber .. " 45deg",
+            inactive_border = gray_muted,
+        },
     },
 
     decoration = {
