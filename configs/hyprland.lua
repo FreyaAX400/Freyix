@@ -79,7 +79,7 @@ local bg_dark     = "0xff0f1419"
 local accent_gold = "0xffffb454"
 local gray_muted  = "0xff5c6773"
 local cyan_glow   = "0xff82f8fc"
-local warm_amber  = "0xffe2af7e"
+local warm_amber  = "0xffFD8C5F"
 
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
