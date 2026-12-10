@@ -88,7 +88,7 @@ hl.config({
         gaps_out = 10,
         border_size = 3,
         col = {
-            active_border = { colors = { cyan_glow, warm_amber }, angle = 45 },
+            active_border = { colors = { cyan_glow, warm_amber }, },
             inactive_border = { colors = { gray_muted, gray_muted }, angle = 45 },
         },
 
