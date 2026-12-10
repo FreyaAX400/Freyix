@@ -51,6 +51,7 @@ in
       upower
       hyprscreenshot
       tesseract
+      strawberry
     ];
   };
 }
