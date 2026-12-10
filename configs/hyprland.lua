@@ -349,6 +349,17 @@ hl.layer_rule({
     blur_popups = true,
 })
 
+-- Screenshot --
+-- Interactive region capture with annotation UI
+hl.bind("Print", hl.dsp.exec_cmd("hyprscreenshot"))
+
+-- Quick full-monitor capture saved & copied with rounded corners + drop shadow
+hl.bind("SUPER + Print", hl.dsp.exec_cmd('hyprscreenshot -m active --action copy,save -d "round=14,shadow=12" -n'))
+
+-- Quick OCR text grab from screen region
+hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("hyprscreenshot --ocr eng"))
+
+
 -- Hyprland-run windowrule
 hl.window_rule({
     name  = "move-hyprland-run",

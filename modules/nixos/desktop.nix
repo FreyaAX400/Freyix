@@ -49,6 +49,8 @@ in
       wiremix
       noctalia
       upower
+      hyprscreenshot
+      tesseract
     ];
   };
 }

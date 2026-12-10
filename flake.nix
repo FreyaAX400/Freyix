@@ -42,6 +42,10 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    hyprscreenshot = {
+      url = "github:hyprwm/hyprscreenshot";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
   };
 
@@ -56,6 +60,7 @@
       nix-vscode-extensions,
       eacnix,
       nix-index-database,
+      hyprscreenshot,
       ...
     }:
     let
@@ -73,13 +78,19 @@
             nix-index-database.nixosModules.nix-index # <-- enabled for all hosts
             home-manager.nixosModules.home-manager
             {
+
               home-manager = {
                 useGlobalPkgs = true;
                 useUserPackages = true;
                 backupFileExtension = "bak";
                 users.freyaax400 = import ./hosts/${name}/home.nix;
               };
-              nixpkgs.overlays = [ nix-vscode-extensions.overlays.default ];
+              nixpkgs.overlays = [
+                nix-vscode-extensions.overlays.default
+                (final: prev: {
+                  hyprscreenshot = hyprscreenshot.packages."x86_64-linux".default;
+                })
+              ];
             }
           ]
           ++ modules;
