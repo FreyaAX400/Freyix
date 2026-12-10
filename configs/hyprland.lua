@@ -86,9 +86,9 @@ hl.config({
     general = {
         gaps_in = 5,
         gaps_out = 10,
-        border_size = 2, -- Adjust thickness as needed (default is 1)
+        border_size = 2,
         col = {
-            active_border = cyan_glow .. " " .. warm_amber .. " 45deg",
+            active_border = { colors = { cyan_glow, warm_amber }, angle = 45 },
             inactive_border = gray_muted,
         },
     },
