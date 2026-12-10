@@ -123,6 +123,9 @@ in
     services.fwupd.enable = true;
     boot.tmp.useTmpfs = true;
 
-    environment.systemPackages = [ pkgs.tpm2-tools ];
+    environment.systemPackages = with pkgs; [
+      tpm2-tools
+      fprintd
+    ];
   };
 }
