@@ -143,7 +143,7 @@ hl.curve("easy", { type = "spring", mass = 1, stiffness = 238.1191, dampening = 
 -- hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
 -- hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
 -- hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
-hl.animation({ leaf = "borderangle", enabled = true, speed = 80, bezier = "linear", style = "loop" })
+hl.animation({ leaf = "borderangle", enabled = true, speed = 80, curve = "linear", style = "loop" })
 
 
 hl.workspace_rule({ workspace = "1", monitor = "eDP-1", persistent = true, })
