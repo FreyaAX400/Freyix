@@ -51,7 +51,8 @@ in
       upower
       hyprscreenshot
       tesseract
-      strawberry
+      musikcube
+      cava
     ];
   };
 }
