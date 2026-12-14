@@ -61,6 +61,7 @@
       eacnix,
       nix-index-database,
       hyprscreenshot,
+      chaotic,
       ...
     }:
     let
@@ -108,6 +109,7 @@
           disko.nixosModules.disko
           lanzaboote.nixosModules.lanzaboote
           eacnix.nixosModules.default
+          chaotic.nixosModules.default
         ];
       };
 

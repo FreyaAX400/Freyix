@@ -5,6 +5,7 @@
   ...
 }:
 {
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
   boot.kernelPackages = pkgs.linuxPackages_latest;
   imports = [
     ../../modules/nixos
@@ -37,4 +38,5 @@
     format = "binary";
   };
   services.usbguard.ruleFile = config.sops.secrets.usbguard-rules.path;
+
 }

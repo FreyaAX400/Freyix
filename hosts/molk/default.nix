@@ -3,7 +3,6 @@
   pkgs,
   zenKernel,
   lib,
-
   ...
 }:
 {
@@ -30,6 +29,7 @@
     configurationLimit = 20;
   };
   boot.kernelPackages = pkgs.linuxPackagesFor zenKernel;
+
   boot.kernelParams = [
     "loglevel=3"
     "nvme_core.default_ps_max_latency_us=0" # disable APST: stops drive from sleeping into I/O errors
@@ -48,7 +48,7 @@
   eacnix = {
     enable = true;
     vendor = "bazzite";
-    nvidia.enable = true; # needs freyix.nvidia (already on)
+    nvidia.enable = true;
     boot.addToBootOrder = true;
   };
 
