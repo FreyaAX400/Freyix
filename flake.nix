@@ -101,12 +101,12 @@
 
       mkRpi4 =
         {
-          hostName,
+          name,
           diskDevice ? "/dev/sdb",
           extraModules ? [ ],
         }:
         mkHost {
-          inherit hostName;
+          inherit name;
           system = "aarch64-linux";
           extraModules = [
             disko.nixosModules.disko
