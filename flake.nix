@@ -5,6 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-zen.url = "github:NixOS/nixpkgs/7929f16806e06c78a81d297e04cc8d03551f59fc";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     se-wine-fixes = {
       url = "github:JustNotesa/solid-edge-wine-fixes";
       flake = false;
@@ -62,6 +63,7 @@
       nix-index-database,
       hyprscreenshot,
       chaotic,
+      nixos-hardware,
       ...
     }:
     let
@@ -70,10 +72,10 @@
           name,
           modules ? [ ],
           specialArgs ? { },
+          system ? "x86_64-linux",
         }:
         nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          inherit specialArgs;
+          inherit system specialArgs;
           modules = [
             ./hosts/${name}
             nix-index-database.nixosModules.nix-index # <-- enabled for all hosts
@@ -97,6 +99,26 @@
           ++ modules;
         };
 
+      mkRpi4 =
+        {
+          name,
+          diskDevice,
+          extraModules ? [ ],
+        }:
+        mkHost {
+          inherit name;
+          system = "aarch64-linux";
+
+          modules = [
+            disko.nixosModules.disko
+            nixos-hardware.nixosModules.raspberry-pi-4
+            (import ./hosts/rpi4-common/disko.nix { device = diskDevice; })
+            ./hosts/rpi4-common/default.nix
+          ]
+          ++ extraModules;
+        };
+
+      # MoLK
       zenPkgs = import nixpkgs-zen {
         system = "x86_64-linux";
         config.allowUnfree = true;
@@ -124,6 +146,7 @@
         ];
       };
     in
+    # BladeRunner
     {
       nixosConfigurations = {
         MoLK = target;
@@ -134,6 +157,15 @@
             lanzaboote.nixosModules.lanzaboote
           ];
         };
+        #PoS RPi the first
+        PiServer = mkRpi4 {
+          name = "BoBbs";
+          diskDevice = "/dev/sdb";
+          extraModules = [
+            sops-nix.nixosModules.sops
+          ];
+        };
+        #INSTALLER
         installer = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = { inherit target swapped; };
