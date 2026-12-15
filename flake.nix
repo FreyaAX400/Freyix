@@ -158,7 +158,7 @@
           ];
         };
         #PoS RPi the first
-        PiServer = mkRpi4 {
+        BoBbs = mkRpi4 {
           name = "BoBbs";
           diskDevice = "/dev/sdb";
           extraModules = [
