@@ -158,7 +158,7 @@
         };
         #PoS RPi the first
         BoBbs = mkRpi4 {
-          name = "BoBbs";
+          hostName = "BoBbs";
           diskDevice = "/dev/sdb";
           extraModules = [
             sops-nix.nixosModules.sops
