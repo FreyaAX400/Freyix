@@ -111,7 +111,7 @@
           extraModules = [
             disko.nixosModules.disko
             nixos-hardware.nixosModules.raspberry-pi-4
-            (import ./hosts/${hostName}/disko.nix { device = diskDevice; })
+            (import ./hosts/${name}/disko.nix { device = diskDevice; })
             { freyix.rpi4.enable = true; }
           ]
           ++ extraModules;
@@ -158,7 +158,7 @@
         };
         #PoS RPi the first
         BoBbs = mkRpi4 {
-          hostName = "BoBbs";
+          name = "BoBbs";
           diskDevice = "/dev/sdb";
           extraModules = [
             sops-nix.nixosModules.sops
