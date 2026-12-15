@@ -101,19 +101,18 @@
 
       mkRpi4 =
         {
-          name,
-          diskDevice,
+          hostName,
+          diskDevice ? "/dev/sdb",
           extraModules ? [ ],
         }:
         mkHost {
-          inherit name;
+          inherit hostName;
           system = "aarch64-linux";
-
-          modules = [
+          extraModules = [
             disko.nixosModules.disko
             nixos-hardware.nixosModules.raspberry-pi-4
-            (import ./hosts/rpi4-common/disko.nix { device = diskDevice; })
-            ./hosts/rpi4-common/default.nix
+            (import ./hosts/${hostName}/disko.nix { device = diskDevice; })
+            { freyix.rpi4.enable = true; }
           ]
           ++ extraModules;
         };
