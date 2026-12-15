@@ -108,7 +108,7 @@
         mkHost {
           inherit name;
           system = "aarch64-linux";
-          extraModules = [
+          modules = [
             disko.nixosModules.disko
             nixos-hardware.nixosModules.raspberry-pi-4
             (import ./hosts/${name}/disko.nix { device = diskDevice; })
