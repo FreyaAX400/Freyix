@@ -103,7 +103,7 @@
         {
           name,
           diskDevice ? "/dev/sdb",
-          extraModules ? [ ],
+          modules ? [ ],
         }:
         mkHost {
           inherit name;
@@ -114,7 +114,7 @@
             (import ./hosts/${name}/disko.nix { device = diskDevice; })
             { freyix.rpi4.enable = true; }
           ]
-          ++ extraModules;
+          ++ modules;
         };
 
       # MoLK
@@ -160,7 +160,7 @@
         BoBbs = mkRpi4 {
           name = "BoBbs";
           diskDevice = "/dev/sdb";
-          extraModules = [
+          modules = [
             sops-nix.nixosModules.sops
           ];
         };
