@@ -6,6 +6,9 @@
 }:
 {
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
+  boot.extraModprobeConfig = ''
+    options thinkpad_acpi fan_control=1
+  '';
   boot.kernelPackages = pkgs.linuxPackages_latest;
   imports = [
     ../../modules/nixos
