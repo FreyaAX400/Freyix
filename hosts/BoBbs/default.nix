@@ -1,7 +1,6 @@
 # BoBbs (the Bureau of BORG bullshit) is a small server designed to manage BORGN3T
 # Primary function: RADIUS server + network services on RPi4
 {
-  config,
   lib,
   pkgs,
   ...
@@ -14,13 +13,31 @@
   networking.hostName = "BoBbs";
   time.timeZone = "America/Los_Angeles";
 
-  # Enable your baseline modules (adjust as needed)
+  # Use pre-built mainline kernel from cache.nixos.org (skips local RPi kernel compile)
+  boot.kernelPackages = lib.mkForce pkgs.linuxPackages;
 
-  # sops-nix secrets
-  sops.age.keyFile = "/var/lib/sops-nix/key.txt";
-  sops.secrets.usbguard-rules = {
-    sopsFile = ../../secrets/usbguard-rules.conf;
-    format = "binary";
-  };
-  services.usbguard.ruleFile = config.sops.secrets.usbguard-rules.path;
+  # Strip default initrd modules and keep only Pi 4 USB SSD boot essentials
+  boot.initrd.includeDefaultModules = false;
+  boot.initrd.availableKernelModules = [
+    "xhci_pci" # VL805 USB 3.0 controller
+    "usb_storage" # Standard USB mass storage
+    "uas" # USB Attached SCSI (USB SSD enclosures)
+    "pcie_brcmstb" # Pi 4 PCIe bridge
+    "reset_raspberrypi" # Pi 4 reset controller
+    "btrfs" # Root filesystem
+    "vfat" # FAT32 boot partition (/boot/firmware)
+  ];
+
+  # Blacklist unused wireless, audio, and GPU drivers
+  boot.blacklistedKernelModules = [
+    "brcmfmac"
+    "btbcm"
+    "hci_uart"
+    "vc4"
+    "snd_bcm2835"
+  ];
+
+  nixpkgs.buildPlatform = "x86_64-linux";
+  nixpkgs.hostPlatform = "aarch64-linux";
+
 }
