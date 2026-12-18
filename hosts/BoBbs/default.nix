@@ -36,6 +36,24 @@
     "vc4"
     "snd_bcm2835"
   ];
+  # makes compiling for ARM not hard
+  nixpkgs.overlays = [
+    (
+      final: prev:
+      let
+        stub = name: prev.runCommand "${name}-stub" { } "mkdir -p $out";
+      in
+      {
+
+        fastfetch = prev.microfetch;
+
+        nix-output-monitor = stub "nom";
+        nix-tree = stub "nix-tree";
+        nix-index = stub "nix-index";
+        nvd = stub "nvd";
+      }
+    )
+  ];
 
   nixpkgs.buildPlatform = "x86_64-linux";
   nixpkgs.hostPlatform = "aarch64-linux";
