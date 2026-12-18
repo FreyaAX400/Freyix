@@ -51,6 +51,7 @@
         nix-tree = stub "nix-tree";
         nix-index = stub "nix-index";
         nvd = stub "nvd";
+        bcachefs-tools = stub "bcachefs-tools";
       }
     )
   ];
