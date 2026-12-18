@@ -37,6 +37,7 @@
     "snd_bcm2835"
   ];
   # makes compiling for ARM not hard
+  programs.nix-index.enable = lib.mkForce false;
   nixpkgs.overlays = [
     (
       final: prev:
@@ -52,6 +53,7 @@
         nix-index = stub "nix-index";
         nvd = stub "nvd";
         bcachefs-tools = stub "bcachefs-tools";
+        nh = stub "nh";
       }
     )
   ];
