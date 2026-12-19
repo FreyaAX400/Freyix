@@ -46,12 +46,21 @@
       in
       {
         # Fetch prebuilt ARM64 Neovim from GitHub and patch ELF linker paths
-        neovim-unwrapped = prev.stdenv.mkDerivation {
+        neovim-unwrapped = prev.stdenv.mkDerivation rec {
           pname = "neovim-unwrapped";
           version = "0.13.0";
 
           src = prev.fetchurl {
-            url = "https://github.com{version}/nvim-linux-arm64.tar.gz";
+            url = lib.concatStringsSep "/" [
+              "https:/"
+              "github.com"
+              "neovim"
+              "neovim"
+              "releases"
+              "download"
+              "v${version}"
+              "nvim-linux-arm64.tar.gz"
+            ];
             hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
           };
 
