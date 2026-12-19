@@ -45,9 +45,26 @@
         stub = name: prev.runCommand "${name}-stub" { } "mkdir -p $out";
       in
       {
+        # Fetch prebuilt ARM64 Neovim from GitHub and patch ELF linker paths
+        neovim-unwrapped = prev.stdenv.mkDerivation {
+          pname = "neovim-unwrapped";
+          version = "0.13.0";
+
+          src = prev.fetchurl {
+            url = "https://github.com{version}/nvim-linux-arm64.tar.gz";
+            hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="; # Nix will print the real hash on first build
+          };
+
+          nativeBuildInputs = [ prev.autoPatchelfHook ];
+          buildInputs = [ prev.stdenv.cc.cc.lib ];
+
+          installPhase = ''
+            mkdir -p $out
+            cp -r bin lib share $out/
+          '';
+        };
 
         fastfetch = prev.microfetch;
-
         nix-output-monitor = stub "nom";
         nix-tree = stub "nix-tree";
         nix-index = stub "nix-index";
