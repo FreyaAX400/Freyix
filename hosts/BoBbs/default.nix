@@ -61,7 +61,7 @@
               "v${version}"
               "nvim-linux-arm64.tar.gz"
             ];
-            hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+            hash = "sha256-K3AI9/fb95S12emiFCLWKbTkbfmJVLZ+yh4HAMIfmLg=";
           };
 
           nativeBuildInputs = [ prev.autoPatchelfHook ];
