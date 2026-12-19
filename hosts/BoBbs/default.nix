@@ -68,8 +68,9 @@
           buildInputs = [ prev.stdenv.cc.cc.lib ];
 
           installPhase = ''
-            mkdir -p $out
+            mkdir -p $out/share/applications
             cp -r bin lib share $out/
+            touch $out/share/applications/nvim.desktop
           '';
 
           meta = prev.neovim-unwrapped.meta;
