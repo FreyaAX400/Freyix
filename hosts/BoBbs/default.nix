@@ -52,7 +52,7 @@
 
           src = prev.fetchurl {
             url = "https://github.com{version}/nvim-linux-arm64.tar.gz";
-            hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="; # Nix will print the real hash on first build
+            hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
           };
 
           nativeBuildInputs = [ prev.autoPatchelfHook ];
@@ -62,6 +62,8 @@
             mkdir -p $out
             cp -r bin lib share $out/
           '';
+
+          meta = prev.neovim-unwrapped.meta;
         };
 
         fastfetch = prev.microfetch;
