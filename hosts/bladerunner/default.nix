@@ -22,6 +22,7 @@
   freyix.comms.enable = true;
   freyix.appimage.enable = true;
   freyix.nixpkgs-dev.enable = true;
+  freyix.intrlnkd.enable = true;
 
   networking.hostName = "BladeRunner";
   time.timeZone = "America/Los_Angeles";
