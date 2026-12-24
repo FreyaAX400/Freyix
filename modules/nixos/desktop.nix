@@ -54,6 +54,7 @@ in
       musikcube
       cava
       hyprpicker
+      easyeffects
     ];
   };
 }
