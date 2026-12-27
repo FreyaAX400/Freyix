@@ -18,6 +18,7 @@
   freyix.desktop.enable = true;
   freyix.hardening.enable = true;
   freyix.gaming.enable = true;
+  freyix.coding.enable = true;
   freyix.cad.enable = true;
   freyix.comms.enable = true;
   freyix.appimage.enable = true;

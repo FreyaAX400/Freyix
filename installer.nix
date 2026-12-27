@@ -1,39 +1,53 @@
 {
   pkgs,
+  lib,
   modulesPath,
-  target,
-  swapped,
+  self, # Pass `self` from your flake's `specialArgs`
   ...
 }:
 {
   imports = [ "${modulesPath}/installer/cd-dvd/installation-cd-minimal.nix" ];
+
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
   nixpkgs.config.allowUnfree = true;
 
-  isoImage.storeContents = [
-    target.config.system.build.toplevel
-    target.config.system.build.diskoScript
-    swapped.config.system.build.diskoScript
-  ];
-  isoImage.squashfsCompression = "zstd -Xcompression-level 6";
+  # Fast compression since you're building on the fly over the holidays
+  isoImage.squashfsCompression = "zstd -Xcompression-level 3";
 
-  environment.systemPackages = [
-    (pkgs.writeShellScriptBin "install-voronjord" ''
-      set -euo pipefail
-      lsblk -o NAME,SIZE,MODEL,SERIAL
-      echo "This WIPES /dev/nvme0n1 and /dev/nvme1n1. Type YES to continue:"
-      read -r answer; [ "$answer" = YES ]
-      a=$(lsblk -bdno SIZE /dev/nvme0n1); b=$(lsblk -bdno SIZE /dev/nvme1n1)
-      if [ "$a" -gt "$b" ]; then
-        ${target.config.system.build.diskoScript}
-      else
-        ${swapped.config.system.build.diskoScript}
-      fi
-      nixos-install --system ${target.config.system.build.toplevel} --no-root-passwd
-      nixos-enter --root /mnt -c 'passwd freyaax400'
-    '')
+  # Ensure SSH starts automatically on boot for headless USB-tether access
+  systemd.services.sshd.wantedBy = lib.mkForce [ "multi-user.target" ];
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      PermitRootLogin = "prohibit-password";
+    };
+  };
+
+  # Replace with your SSH public key (and/or sk-ssh-ed25519@openssh.com key)
+  users.users.root.openssh.authorizedKeys.keys = [
+    "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIAZu+e2V/jj2LSttFhBnclFaIz2V8ebejq2JlE0LIqPXAAAABHNzaDo= freyaax400@BladeRunner"
+  ];
+
+  # Bake your full flake/git repo into the live environment at /root/flake
+  # Using `self.outPath` includes the clean tracked git tree in the Nix store
+  environment.etc."nixos-flake".source = self.outPath;
+  system.activationScripts.copyFlake = ''
+    mkdir -p /root/flake
+    cp -rL /etc/nixos-flake/. /root/flake/
+    chmod -R u+w /root/flake
+  '';
+
+  # Include git and helpful partitioning/network tools in the live ISO
+  environment.systemPackages = with pkgs; [
+    git
+    neovim
+    parted
+    gptfdisk
+    usbutils
+    pciutils
   ];
 }

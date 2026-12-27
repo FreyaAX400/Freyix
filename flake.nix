@@ -43,11 +43,11 @@
       url = "github:hyprwm/hyprscreenshot";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
   };
 
   outputs =
-    {
+    inputs@{
+      self,
       nixpkgs,
       nixpkgs-zen,
       disko,
@@ -74,10 +74,9 @@
           inherit system specialArgs;
           modules = [
             ./hosts/${name}
-            nix-index-database.nixosModules.nix-index # <-- enabled for all hosts
+            nix-index-database.nixosModules.nix-index
             home-manager.nixosModules.home-manager
             {
-
               home-manager = {
                 useGlobalPkgs = true;
                 useUserPackages = true;
@@ -141,7 +140,6 @@
         ];
       };
     in
-    # BladeRunner
     {
       nixosConfigurations = {
         MoLK = target;
@@ -152,7 +150,7 @@
             lanzaboote.nixosModules.lanzaboote
           ];
         };
-        #PoS RPi the first
+        # PoS RPi the first
         BoBbs = mkRpi4 {
           name = "BoBbs";
           diskDevice = "/dev/sdb";
@@ -160,10 +158,10 @@
             sops-nix.nixosModules.sops
           ];
         };
-        #INSTALLER
+        # Generic Headless Installer ISO
         installer = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
-          specialArgs = { inherit target swapped; };
+          specialArgs = { inherit self inputs; };
           modules = [ ./installer.nix ];
         };
       };
