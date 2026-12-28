@@ -38,6 +38,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("noctalia")
+    hl.exec_cmd("easyeffects --gapplication-service")
 end)
 
 
@@ -75,11 +76,11 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 ---- LOOK AND FEEL ----
 -----------------------
 
-local bg_dark     = "0xff0f1419"
-local accent_gold = "0xffffb454"
-local gray_muted  = "0xff5c6773"
-local cyan_glow   = "0xff82f8fc"
-local warm_amber  = "0xffFD8C5F"
+local dark     = "0xff0f1419"
+local accentau = "0xffffb454"
+local gremut   = "0xff5c6773"
+local cyangl   = "0xff82f8fc"
+local wamber   = "0xffFD8C5F"
 
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
@@ -88,8 +89,8 @@ hl.config({
         gaps_out = 10,
         border_size = 3,
         col = {
-            active_border = { colors = { cyan_glow, warm_amber }, },
-            inactive_border = { colors = { gray_muted, gray_muted }, angle = 45 },
+            active_border = { colors = { cyangl, wamber }, },
+            inactive_border = { colors = { gremut, gremut }, angle = 45 },
         },
 
     },

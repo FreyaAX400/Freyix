@@ -3,6 +3,7 @@
   pkgs,
   zenKernel,
   lib,
+  inputs,
   ...
 }:
 {
@@ -37,12 +38,29 @@
     "sysctl.kernel.kexec_load_disabled=1"
   ];
 
+  boot.kernel.sysctl = {
+    "vm.max_map_count" = 16777216;
+    "fs.file-max" = 524288;
+  };
+
   hardware.cpu.amd.updateMicrocode = true;
   services.flatpak.enable = true;
   services.openssh.enable = true;
 
+  environment.systemPackages = [
+    inputs.nix-citizen.packages.${pkgs.stdenv.hostPlatform.system}.star-citizen
+    inputs.nix-citizen.packages.${pkgs.stdenv.hostPlatform.system}.lug-helper
+    pkgs.sbctl
+  ];
+
+  nix.settings = {
+    substituters = [ "https://nix-citizen.cachix.org" ];
+    trusted-public-keys = [
+      "nix-citizen.cachix.org-1:lPMkWc2X8XD4/7YPEEwXKKBg+SVbYTVrAaLA2wQTKCo="
+    ];
+  };
+
   # --- EAC extras ---
-  environment.systemPackages = [ pkgs.sbctl ];
   nixpkgs.config.nvidia.acceptLicense = true;
 
   eacnix = {

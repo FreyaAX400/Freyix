@@ -6,6 +6,7 @@
     nixpkgs-zen.url = "github:NixOS/nixpkgs/7929f16806e06c78a81d297e04cc8d03551f59fc";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    nix-citizen.url = "github:LovingMelody/nix-citizen";
     se-wine-fixes = {
       url = "github:JustNotesa/solid-edge-wine-fixes";
       flake = false;
@@ -60,6 +61,7 @@
       hyprscreenshot,
       chaotic,
       nixos-hardware,
+
       ...
     }:
     let
@@ -71,7 +73,11 @@
           system ? "x86_64-linux",
         }:
         nixpkgs.lib.nixosSystem {
-          inherit system specialArgs;
+          inherit system;
+          specialArgs = {
+            inherit inputs;
+          }
+          // specialArgs;
           modules = [
             ./hosts/${name}
             nix-index-database.nixosModules.nix-index
@@ -81,8 +87,39 @@
                 useGlobalPkgs = true;
                 useUserPackages = true;
                 backupFileExtension = "bak";
+                extraSpecialArgs = { inherit inputs; };
                 users.freyaax400 = import ./hosts/${name}/home.nix;
               };
+              mkHost =
+                {
+                  name,
+                  modules ? [ ],
+                  specialArgs ? { },
+                  system ? "x86_64-linux",
+                }:
+                nixpkgs.lib.nixosSystem {
+                  inherit system specialArgs;
+                  modules = [
+                    ./hosts/${name}
+                    nix-index-database.nixosModules.nix-index
+                    home-manager.nixosModules.home-manager
+                    {
+                      home-manager = {
+                        useGlobalPkgs = true;
+                        useUserPackages = true;
+                        backupFileExtension = "bak";
+                        users.freyaax400 = import ./hosts/${name}/home.nix;
+                      };
+                      nixpkgs.overlays = [
+                        nix-vscode-extensions.overlays.default
+                        (final: prev: {
+                          hyprscreenshot = hyprscreenshot.packages."x86_64-linux".default;
+                        })
+                      ];
+                    }
+                  ]
+                  ++ modules;
+                };
               nixpkgs.overlays = [
                 nix-vscode-extensions.overlays.default
                 (final: prev: {
