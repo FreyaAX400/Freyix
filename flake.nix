@@ -61,7 +61,6 @@
       hyprscreenshot,
       chaotic,
       nixos-hardware,
-
       ...
     }:
     let
@@ -90,40 +89,10 @@
                 extraSpecialArgs = { inherit inputs; };
                 users.freyaax400 = import ./hosts/${name}/home.nix;
               };
-              mkHost =
-                {
-                  name,
-                  modules ? [ ],
-                  specialArgs ? { },
-                  system ? "x86_64-linux",
-                }:
-                nixpkgs.lib.nixosSystem {
-                  inherit system specialArgs;
-                  modules = [
-                    ./hosts/${name}
-                    nix-index-database.nixosModules.nix-index
-                    home-manager.nixosModules.home-manager
-                    {
-                      home-manager = {
-                        useGlobalPkgs = true;
-                        useUserPackages = true;
-                        backupFileExtension = "bak";
-                        users.freyaax400 = import ./hosts/${name}/home.nix;
-                      };
-                      nixpkgs.overlays = [
-                        nix-vscode-extensions.overlays.default
-                        (final: prev: {
-                          hyprscreenshot = hyprscreenshot.packages."x86_64-linux".default;
-                        })
-                      ];
-                    }
-                  ]
-                  ++ modules;
-                };
               nixpkgs.overlays = [
                 nix-vscode-extensions.overlays.default
                 (final: prev: {
-                  hyprscreenshot = hyprscreenshot.packages."x86_64-linux".default;
+                  hyprscreenshot = hyprscreenshot.packages.${system}.default;
                 })
               ];
             }
