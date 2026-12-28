@@ -39,6 +39,10 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    hyprscreenshot = {
+      url = "github:hyprwm/hyprscreenshot";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
