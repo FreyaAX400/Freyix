@@ -1,7 +1,6 @@
 # MoLK: Alienware m15 R5 (Ryzen + NVIDIA), gaming/general-purpose laptop.
 {
   pkgs,
-  zenKernel,
   lib,
   inputs,
   ...
@@ -29,7 +28,7 @@
     pkiBundle = "/var/lib/sbctl";
     configurationLimit = 20;
   };
-  boot.kernelPackages = pkgs.linuxPackagesFor zenKernel;
+  boot.kernelPackages = pkgs.linuxPackages_zen;
 
   boot.kernelParams = [
     "loglevel=3"

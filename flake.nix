@@ -3,7 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-zen.url = "github:NixOS/nixpkgs/7929f16806e06c78a81d297e04cc8d03551f59fc";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nix-citizen.url = "github:LovingMelody/nix-citizen";
@@ -40,17 +39,12 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hyprscreenshot = {
-      url = "github:hyprwm/hyprscreenshot";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
     inputs@{
       self,
       nixpkgs,
-      nixpkgs-zen,
       disko,
       home-manager,
       lanzaboote,
@@ -58,9 +52,9 @@
       nix-vscode-extensions,
       eacnix,
       nix-index-database,
-      hyprscreenshot,
       chaotic,
       nixos-hardware,
+      hyprscreenshot,
       ...
     }:
     let
@@ -92,7 +86,7 @@
               nixpkgs.overlays = [
                 nix-vscode-extensions.overlays.default
                 (final: prev: {
-                  hyprscreenshot = hyprscreenshot.packages.${system}.default;
+                  hyprscreenshot = hyprscreenshot.packages."x86_64-linux".default;
                 })
               ];
             }
@@ -118,15 +112,8 @@
           ++ modules;
         };
 
-      # MoLK
-      zenPkgs = import nixpkgs-zen {
-        system = "x86_64-linux";
-        config.allowUnfree = true;
-      };
-
       target = mkHost {
         name = "molk";
-        specialArgs.zenKernel = zenPkgs.linux_zen;
         modules = [
           disko.nixosModules.disko
           lanzaboote.nixosModules.lanzaboote
