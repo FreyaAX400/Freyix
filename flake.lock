@@ -601,22 +601,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-zen": {
-      "locked": {
-        "lastModified": 1793710905,
-        "narHash": "sha256-lg2yH2bTgwKGeyg0LTQVleH6beQq6dXSsLzsRbqK/MI=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "7929f16806e06c78a81d297e04cc8d03551f59fc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "7929f16806e06c78a81d297e04cc8d03551f59fc",
-        "type": "github"
-      }
-    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1796840808,
@@ -694,7 +678,6 @@
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_4",
-        "nixpkgs-zen": "nixpkgs-zen",
         "se-wine-fixes": "se-wine-fixes",
         "sops-nix": "sops-nix"
       }

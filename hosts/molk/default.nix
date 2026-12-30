@@ -47,7 +47,7 @@
   services.openssh.enable = true;
 
   environment.systemPackages = [
-    inputs.nix-citizen.packages.${pkgs.stdenv.hostPlatform.system}.star-citizen
+    inputs.nix-citizen.packages.${pkgs.stdenv.hostPlatform.system}.star-citizen-umu
     inputs.nix-citizen.packages.${pkgs.stdenv.hostPlatform.system}.lug-helper
     pkgs.sbctl
   ];
