@@ -227,7 +227,7 @@ hl.device({
 ---------------------
 ---- KEYBINDINGS ----
 ---------------------
-hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }
+hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
